@@ -1,51 +1,70 @@
-/* A single project's page. The page says which project it is with <body data-project="id">. */
+/*
+ * A single project's page. The page says which project with
+ * <body data-project="id">. "?from=<portfolio id>" scopes the back link,
+ * "other projects" and previous/next to that portfolio.
+ */
 (function () {
   "use strict";
 
   const F = window.PF;
-  const { $, esc, has, url, projectUrl } = F;
+  const { $, esc, has, url, projectUrl, trackUrl } = F;
   const P = window.PROFILE;
-  const projects = window.PROJECTS;
   const cats = window.CATEGORIES;
 
-  const id = document.body.dataset.project || new URLSearchParams(location.search).get("id");
-  const idx = projects.findIndex((p) => p.id === id);
+  const id = document.body.dataset.project;
+  const p = F.getProject(id);
   const main = $("#projectPage");
 
-  if (idx < 0) {
+  if (!p) {
     document.title = `Project not found · ${P.name}`;
     main.innerHTML = `<div class="wrap page-missing"><h1>Project not found</h1>
       <p class="muted">That project may have been renamed.</p>
-      <a class="btn" href="${esc(url("index.html#projects"))}">← All projects</a></div>`;
+      <a class="btn" href="${esc(url("index.html#all-projects"))}">← All projects</a></div>`;
     return;
   }
 
-  const p = projects[idx];
-  const prev = projects[(idx + projects.length - 1) % projects.length];
-  const next = projects[(idx + 1) % projects.length];
+  // Which portfolio are we browsing? Only honor ?from= if the project is in it.
+  const memberOf = F.tracksFor(p.id);
+  const fromId = new URLSearchParams(location.search).get("from");
+  const track = memberOf.find((t) => t.id === fromId) || null;
+  const list = track ? F.trackProjects(track) : window.PROJECTS;
+  const idx = list.findIndex((x) => x.id === p.id);
+  const prev = list[(idx + list.length - 1) % list.length];
+  const next = list[(idx + 1) % list.length];
+  const from = track ? track.id : undefined;
+
   document.title = `${p.title} · ${P.name}`;
 
-  const media = p.video
-    ? `<div class="page-media">${F.videoHTML(p)}</div>`
-    : `<div class="page-media">${F.imageHTML(p)}</div>`;
+  const back = track
+    ? `<a class="back" href="${esc(trackUrl(track.id) + "#" + p.id)}">← ${esc(track.name)} portfolio</a>`
+    : `<a class="back" href="${esc(url("index.html#all-projects"))}">← All projects</a>`;
+
+  const media = `<div class="page-media">${p.video ? F.videoHTML(p) : F.zoomImageHTML(p)}</div>`;
 
   const facts = [
     ["Organization", esc(p.org)],
+    p.year ? ["When", esc(p.year)] : null,
     p.status ? ["Status", esc(p.status)] : null,
     ["Focus", p.categories.map((c) => esc(cats[c] || c)).join(", ")],
     ["Stack", p.subtitle.map(esc).join(", ")],
   ].filter(Boolean);
 
-  const others = projects
+  const portfolios = memberOf.length
+    ? `<h2 class="aside-title">In portfolios</h2><div class="pill-row">${memberOf
+        .map((t) => `<a class="pill" href="${esc(trackUrl(t.id))}" ${t === track ? 'aria-current="page"' : ""}>${esc(t.short)}</a>`)
+        .join("")}</div>`
+    : "";
+
+  const others = list
     .filter((o) => o.id !== p.id)
-    .map((o) => `<li><a href="${esc(projectUrl(o.id))}"><span class="muted small">${esc(o.org)}</span>${esc(o.title)}</a></li>`)
+    .map((o) => `<li><a href="${esc(projectUrl(o.id, from))}"><span class="muted small">${esc(o.org)}</span>${esc(o.title)}</a></li>`)
     .join("");
 
   main.innerHTML = `
     <header class="page-hero">
       <div class="wrap">
-        <a class="back" href="${esc(url("index.html#" + p.id))}">← All projects</a>
-        <p class="eyebrow">${String(idx + 1).padStart(2, "0")} / ${esc(p.org)}</p>
+        ${back}
+        <p class="eyebrow">${esc(p.org)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
         <h1>${esc(p.title)}</h1>
         ${F.subtitleHTML(p)}
       </div>
@@ -65,9 +84,10 @@
           <h2 class="aside-title">At a glance</h2>
           <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
           ${has(p.links) ? `<h2 class="aside-title">Links</h2>${F.linksHTML(p)}` : ""}
+          ${portfolios}
         </div>
         <nav class="aside-card" aria-label="Other projects">
-          <h2 class="aside-title">Other projects</h2>
+          <h2 class="aside-title">${track ? `More in ${esc(track.short)}` : "Other projects"}</h2>
           <ul class="others">${others}</ul>
         </nav>
       </aside>
@@ -75,8 +95,8 @@
 
     <div class="wrap">
       <nav class="pager" aria-label="Previous and next project">
-        <a href="${esc(projectUrl(prev.id))}"><span class="muted small">← Previous</span>${esc(prev.title)}</a>
-        <a href="${esc(projectUrl(next.id))}" class="next"><span class="muted small">Next →</span>${esc(next.title)}</a>
+        <a href="${esc(projectUrl(prev.id, from))}"><span class="muted small">← Previous</span>${esc(prev.title)}</a>
+        <a href="${esc(projectUrl(next.id, from))}" class="next"><span class="muted small">Next →</span>${esc(next.title)}</a>
       </nav>
     </div>`;
 })();

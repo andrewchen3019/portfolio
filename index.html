@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andrew S. Chen · Embedded Systems</title>
-  <meta name="description" content="Engineering portfolio of Andrew S. Chen: embedded hardware, firmware, sensing and edge AI projects. Duke University ECE + Computer Science.">
+  <title>Andrew S. Chen · Portfolio</title>
+  <meta name="description" content="Portfolio of Andrew S. Chen, Duke ECE + Computer Science: embedded systems, software engineering, AI/ML and research projects.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112a40'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%2337c2b4' text-anchor='middle'%3EAC%3C/text%3E%3C/svg%3E">
 </head>
-<body data-detail="detailed">
-  <a class="skip" href="#projects">Skip to projects</a>
+<body data-root="">
+  <a class="skip" href="#portfolios">Skip to portfolios</a>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top">Andrew S. Chen</a>
+      <a class="brand" href="index.html">Andrew S. Chen</a>
       <nav class="nav" aria-label="Sections">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#portfolios">Portfolios</a>
+        <a href="#all-projects">Projects</a>
+        <a href="#about">About</a>
       </nav>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
@@ -33,53 +33,64 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Engineering portfolio</p>
-          <h1 id="heroHeadline">Embedded systems</h1>
-          <p class="hero-name" id="heroName"></p>
+          <h1 id="heroName"></h1>
           <p class="hero-meta" id="heroMeta"></p>
           <p class="hero-tagline" id="heroTagline"></p>
           <div class="hero-links" id="heroLinks"></div>
         </div>
-        <figure class="hero-figure">
-          <img id="heroImage" src="" alt="">
-        </figure>
+        <figure class="hero-figure"><img id="heroImage" src="" alt=""></figure>
       </div>
     </section>
 
-    <section id="projects" class="projects">
+    <section id="portfolios">
       <div class="wrap">
         <div class="section-head">
-          <h2>Projects</h2>
-          <p class="muted">Pick how much detail you want here, or open any project for its own page.</p>
+          <h2>Portfolios</h2>
+          <p class="muted">Pick the area you’re hiring or curious about. Each one has its own page.</p>
         </div>
+        <div class="track-grid" id="trackGrid"></div>
+      </div>
+    </section>
 
-        <div class="controls" role="group" aria-label="View options">
+    <section id="all-projects" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>All projects</h2>
+          <p class="muted">Every project has its own page. Click any card.</p>
+        </div>
+        <div class="controls controls-static">
           <div class="control">
-            <span class="control-label" id="detailLabel">Detail</span>
-            <div class="segmented" role="radiogroup" aria-labelledby="detailLabel" id="detailSwitch">
-              <button type="button" role="radio" data-level="summary">Summary</button>
-              <button type="button" role="radio" data-level="detailed">Detailed</button>
-              <button type="button" role="radio" data-level="deep">Deep dive</button>
-            </div>
-          </div>
-          <div class="control">
-            <span class="control-label" id="filterLabel">Filter</span>
-            <div class="chips" role="group" aria-labelledby="filterLabel" id="filters"></div>
+            <span class="control-label" id="trackFilterLabel">Portfolio</span>
+            <div class="chips" role="group" aria-labelledby="trackFilterLabel" id="trackFilters"></div>
           </div>
         </div>
+        <div class="tile-grid" id="tileGrid"></div>
+      </div>
+    </section>
 
-        <p class="detail-hint" id="detailHint" aria-live="polite"></p>
-
-        <div class="project-list" id="projectList"></div>
-        <p class="empty muted" id="emptyState" hidden>No projects match that filter.</p>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><h2>About</h2></div>
+        <div class="about-grid">
+          <div>
+            <h3 class="sub-head">Research & experience</h3>
+            <ol class="timeline" id="experience"></ol>
+          </div>
+          <div>
+            <h3 class="sub-head">Education</h3>
+            <div class="aside-card" id="education"></div>
+            <h3 class="sub-head">Awards & honors</h3>
+            <ul class="plain-list" id="awards"></ul>
+            <h3 class="sub-head">Activities</h3>
+            <ul class="plain-list" id="activities"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="skills" class="skills">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Skills & interests</h2>
-          <p class="muted" id="focusLine"></p>
-        </div>
+        <div class="section-head"><h2>Technical skills</h2></div>
         <div class="skill-grid" id="skillGrid"></div>
       </div>
     </section>
@@ -97,14 +108,8 @@
     <div class="wrap"><span id="footerName"></span> · Engineering portfolio</div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox">
-    <button class="icon-btn lightbox-close" type="button" aria-label="Close image">✕</button>
-    <img alt="">
-    <p class="lightbox-caption"></p>
-  </dialog>
-
   <script src="js/projects.js"></script>
   <script src="js/common.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

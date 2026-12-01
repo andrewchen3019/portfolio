@@ -1,10 +1,12 @@
-/* Shared helpers and renderers used by the home page and the project pages. */
+/* Shared helpers and renderers used by every page. */
 (function () {
   "use strict";
 
   const ROOT = document.body.dataset.root || "";
   const $ = (sel, root = document) => root.querySelector(sel);
   const has = (a) => Array.isArray(a) && a.length > 0;
+  const projects = window.PROJECTS;
+  const tracks = window.TRACKS;
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -17,7 +19,14 @@
 
   // Resolve a site-relative path (e.g. "assets/img/x.jpg") from the current page.
   const url = (p) => (!p || /^([a-z]+:|\/|#)/i.test(p) ? p : ROOT + p);
-  const projectUrl = (id) => url(`projects/${encodeURIComponent(id)}.html`);
+  const projectUrl = (id, from) =>
+    url(`projects/${encodeURIComponent(id)}.html`) + (from ? `?from=${encodeURIComponent(from)}` : "");
+  const trackUrl = (id) => url(`portfolios/${encodeURIComponent(id)}.html`);
+
+  const getProject = (id) => projects.find((p) => p.id === id);
+  const getTrack = (id) => tracks.find((t) => t.id === id);
+  const trackProjects = (t) => t.projects.map(getProject).filter(Boolean);
+  const tracksFor = (pid) => tracks.filter((t) => t.projects.includes(pid));
 
   const icons = {
     mail: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7 12 11.3 18.6 7H5.4z"/></svg>',
@@ -55,7 +64,7 @@
 
   const chainHTML = (p) =>
     has(p.signalChain)
-      ? `<div class="deep-block"><h4>Signal / data path</h4><ol class="chain">${p.signalChain
+      ? `<div class="deep-block"><h4>${esc(p.signalChainLabel || "Signal / data path")}</h4><ol class="chain">${p.signalChain
           .map((c) => `<li><strong>${esc(c.stage)}</strong><span>${esc(c.detail)}</span></li>`)
           .join("")}</ol></div>`
       : "";
@@ -69,9 +78,7 @@
 
   const notesHTML = (p) =>
     has(p.deepDive)
-      ? p.deepDive
-          .map((d) => `<div class="deep-block"><h4>${esc(d.heading)}</h4><p>${esc(d.text)}</p></div>`)
-          .join("")
+      ? p.deepDive.map((d) => `<div class="deep-block"><h4>${esc(d.heading)}</h4><p>${esc(d.text)}</p></div>`).join("")
       : "";
 
   const galleryHTML = (p) =>
@@ -85,21 +92,31 @@
           .join("")}</div></div>`
       : "";
 
-  const deepAvailable = (p) =>
-    has(p.signalChain) || has(p.components) || has(p.deepDive) || has(p.gallery);
-
+  const deepAvailable = (p) => has(p.signalChain) || has(p.components) || has(p.deepDive) || has(p.gallery);
   const deepHTML = (p) => chainHTML(p) + componentsHTML(p) + notesHTML(p) + galleryHTML(p);
 
-  /* Card image. With `href`, a video project's image links to its page. */
-  const imageHTML = (p, href) => {
+  /* Generated cover for projects without an image. */
+  const coverHTML = (p) => `
+    <div class="cover" aria-hidden="true">
+      <span class="cover-org">${esc(p.org)}</span>
+      <span class="cover-title">${esc(p.title)}</span>
+      <span class="cover-stack">${p.subtitle.map((s) => `<span>${esc(s)}</span>`).join("")}</span>
+    </div>`;
+
+  /* Static image/cover for cards (the card itself is the link). */
+  const thumbHTML = (p) => {
+    if (!p.image) return coverHTML(p);
     const fit = p.imageFit === "contain" ? " contain" : "";
-    const img = `<img src="${esc(url(p.image))}" alt="${esc(p.imageAlt)}" loading="lazy">`;
-    if (p.video && href) {
-      return `<a class="media${fit}" href="${esc(href)}" aria-label="Watch the ${esc(p.title)} demo">${img}
-        <span class="play" aria-hidden="true">▶</span></a>`;
-    }
+    return `<div class="thumb${fit}"><img src="${esc(url(p.image))}" alt="${esc(p.imageAlt)}" loading="lazy">
+      ${p.video ? '<span class="play" aria-hidden="true">▶</span>' : ""}</div>`;
+  };
+
+  /* Zoomable image for a project's own page. */
+  const zoomImageHTML = (p) => {
+    if (!p.image) return coverHTML(p);
+    const fit = p.imageFit === "contain" ? " contain" : "";
     return `<button type="button" class="zoom media${fit}" data-src="${esc(url(p.image))}" data-caption="${esc(p.imageAlt)}"
-      aria-label="Enlarge image">${img}</button>`;
+      aria-label="Enlarge image"><img src="${esc(url(p.image))}" alt="${esc(p.imageAlt)}"></button>`;
   };
 
   const videoHTML = (p) =>
@@ -109,6 +126,52 @@
   const subtitleHTML = (p) =>
     `<p class="subtitle">${p.subtitle.map(esc).join(" <span aria-hidden='true'>•</span> ")}
       ${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</p>`;
+
+  /*
+   * Full project card for portfolio pages. The whole card links to the
+   * project page (via the title link's stretched ::after); resource links
+   * inside stay clickable on their own.
+   */
+  const cardHTML = (p, idx, from) => {
+    const href = projectUrl(p.id, from);
+    return `
+    <article class="project card-link" id="${esc(p.id)}" data-cats="${esc(p.categories.join(" "))}">
+      <div class="project-media">${thumbHTML(p)}</div>
+      <div class="project-body">
+        <p class="eyebrow">${String(idx + 1).padStart(2, "0")} / ${esc(p.org)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
+        <h3><a class="title-link" href="${esc(href)}">${esc(p.title)}</a></h3>
+        ${subtitleHTML(p)}
+        <p class="summary">${esc(p.summary)}</p>
+        ${metricsHTML(p)}
+        <div class="lvl-detailed">${sectionsHTML(p)}${linksHTML(p)}</div>
+        ${deepAvailable(p) ? `<div class="lvl-deep deep">${deepHTML(p)}</div>` : ""}
+        <p class="card-cta" aria-hidden="true">Open project page →</p>
+      </div>
+    </article>`;
+  };
+
+  /* Compact tile for grids on the home page. */
+  const tileHTML = (p) => {
+    const ts = tracksFor(p.id);
+    return `
+    <article class="tile card-link" data-tracks="${esc(ts.map((t) => t.id).join(" "))}">
+      <div class="tile-media">${thumbHTML(p)}</div>
+      <div class="tile-body">
+        <p class="eyebrow">${esc(p.org)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
+        <h3><a class="title-link" href="${esc(projectUrl(p.id))}">${esc(p.title)}</a></h3>
+        <p class="tile-summary">${esc(p.summary)}</p>
+        <ul class="tile-tracks">${ts.map((t) => `<li>${esc(t.short)}</li>`).join("")}</ul>
+      </div>
+    </article>`;
+  };
+
+  const skillsHTML = (groups) =>
+    groups
+      .map(
+        (s) => `<div class="skill-card"><h3>${esc(s.group)}</h3>
+          <ul class="tags">${s.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`
+      )
+      .join("");
 
   /* ---------- Shared page chrome ---------- */
   function initLightbox() {
@@ -139,14 +202,40 @@
     });
   }
 
+  /* Filter chips: `items` are elements with a space-separated data attribute. */
+  function initChips(container, options, items, attr, onEmpty) {
+    if (options.length < 2) {
+      container.closest(".control")?.setAttribute("hidden", "");
+      return;
+    }
+    container.innerHTML =
+      `<button type="button" class="chip" data-key="all" aria-pressed="true">All</button>` +
+      options.map(([k, v]) => `<button type="button" class="chip" data-key="${esc(k)}" aria-pressed="false">${esc(v)}</button>`).join("");
+    container.addEventListener("click", (e) => {
+      const c = e.target.closest(".chip");
+      if (!c) return;
+      const key = c.dataset.key;
+      container.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === c));
+      let shown = 0;
+      items().forEach((el) => {
+        const ok = key === "all" || el.dataset[attr].split(" ").includes(key);
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (onEmpty) onEmpty(shown === 0);
+    });
+  }
+
   initTheme();
   initLightbox();
   const footer = $("#footerName");
   if (footer) footer.textContent = window.PROFILE.name;
 
   window.PF = {
-    $, has, esc, url, projectUrl, store, icons, contactLinks,
+    $, has, esc, url, projectUrl, trackUrl, store, icons, contactLinks,
+    getProject, getTrack, trackProjects, tracksFor,
     metricsHTML, sectionsHTML, linksHTML, deepHTML, deepAvailable,
-    imageHTML, videoHTML, subtitleHTML,
+    thumbHTML, zoomImageHTML, coverHTML, videoHTML, subtitleHTML,
+    cardHTML, tileHTML, skillsHTML, initChips,
   };
 })();
