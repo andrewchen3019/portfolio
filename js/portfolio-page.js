@@ -3,7 +3,7 @@
   "use strict";
 
   const F = window.PF;
-  const { $, esc, url, trackUrl, store, contactLinks } = F;
+  const { $, esc, url, trackUrl, contactLinks } = F;
   const P = window.PROFILE;
   const t = F.getTrack(document.body.dataset.track);
   if (!t) return;
@@ -36,51 +36,16 @@
 
   /* ---------- Projects ---------- */
   $("#projectCount").textContent = `${projects.length} project${projects.length === 1 ? "" : "s"}. Click any card for its full page.`;
-  $("#projectList").innerHTML = projects.map((p, i) => F.cardHTML(p, i, t.id)).join("");
+  $("#projectList").innerHTML = projects.map((p) => F.cardHTML(p, t.id)).join("");
 
   const used = new Set(projects.flatMap((p) => p.categories));
   F.initChips(
     $("#filters"),
     Object.entries(window.CATEGORIES).filter(([k]) => used.has(k)),
-    () => document.querySelectorAll("#projectList .project"),
+    () => document.querySelectorAll("#projectList .tile"),
     "cats",
     (empty) => ($("#emptyState").hidden = !empty)
   );
-
-  /* ---------- Detail level ---------- */
-  const hints = {
-    summary: "Summary: one line and key numbers per project.",
-    detailed: "Detailed: what I built, how it works, results and links.",
-    deep: "Deep dive: adds signal/data paths, key components, design notes and extra images.",
-  };
-  const detailSwitch = $("#detailSwitch");
-
-  function setDetail(level) {
-    if (!hints[level]) level = "detailed";
-    document.body.dataset.detail = level;
-    detailSwitch.querySelectorAll("button").forEach((b) => {
-      const on = b.dataset.level === level;
-      b.setAttribute("aria-checked", on);
-      b.tabIndex = on ? 0 : -1;
-    });
-    $("#detailHint").textContent = hints[level];
-    store.set("detail", level);
-  }
-
-  detailSwitch.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-level]");
-    if (b) setDetail(b.dataset.level);
-  });
-  detailSwitch.addEventListener("keydown", (e) => {
-    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-    const btns = [...detailSwitch.querySelectorAll("button")];
-    const i = btns.findIndex((b) => b.getAttribute("aria-checked") === "true");
-    const next = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length];
-    setDetail(next.dataset.level);
-    next.focus();
-    e.preventDefault();
-  });
-  setDetail(new URLSearchParams(location.search).get("detail") || store.get("detail") || "detailed");
 
   /* ---------- Skills, other portfolios, contact ---------- */
   $("#focusLine").textContent = t.focus;

@@ -39,7 +39,10 @@
     ? `<a class="back" href="${esc(trackUrl(track.id) + "#" + p.id)}">← ${esc(track.name)} portfolio</a>`
     : `<a class="back" href="${esc(url("index.html#all-projects"))}">← All projects</a>`;
 
-  const media = `<div class="page-media">${p.video ? F.videoHTML(p) : F.zoomImageHTML(p)}</div>`;
+  // No picture or video: skip the media block rather than show an empty cover.
+  const media = p.video || p.image
+    ? `<div class="page-media">${p.video ? F.videoHTML(p) : F.zoomImageHTML(p)}</div>`
+    : "";
 
   const facts = [
     ["Organization", esc(p.org)],
@@ -73,7 +76,7 @@
     <div class="wrap page-grid">
       <article class="page-main">
         ${media}
-        <p class="summary lead">${esc(p.summary)}</p>
+        <p class="summary lead${media ? "" : " lead-first"}">${esc(p.summary)}</p>
         ${F.metricsHTML(p)}
         ${has(p.sections) ? `<section class="page-section"><h2>Overview</h2>${F.sectionsHTML(p)}</section>` : ""}
         ${F.deepAvailable(p) ? `<section class="page-section"><h2>Technical deep dive</h2><div class="deep">${F.deepHTML(p)}</div></section>` : ""}

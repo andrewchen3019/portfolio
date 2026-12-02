@@ -111,22 +111,13 @@ const trackMain = (t) => `
           <h2>Projects</h2>
           <p class="muted" id="projectCount"></p>
         </div>
-        <div class="controls" role="group" aria-label="View options">
-          <div class="control">
-            <span class="control-label" id="detailLabel">Detail</span>
-            <div class="segmented" role="radiogroup" aria-labelledby="detailLabel" id="detailSwitch">
-              <button type="button" role="radio" data-level="summary">Summary</button>
-              <button type="button" role="radio" data-level="detailed">Detailed</button>
-              <button type="button" role="radio" data-level="deep">Deep dive</button>
-            </div>
-          </div>
+        <div class="controls controls-static">
           <div class="control">
             <span class="control-label" id="filterLabel">Filter</span>
             <div class="chips" role="group" aria-labelledby="filterLabel" id="filters"></div>
           </div>
         </div>
-        <p class="detail-hint" id="detailHint" aria-live="polite"></p>
-        <div class="project-list" id="projectList"></div>
+        <div class="tile-grid" id="projectList"></div>
         <p class="empty muted" id="emptyState" hidden>No projects match that filter.</p>
       </div>
     </section>
@@ -182,7 +173,7 @@ writeDir(
       title: `${t.name} · ${P.name}`,
       description: t.intro,
       image: t.heroImage,
-      bodyAttrs: `data-track="${esc(t.id)}" data-detail="detailed"`,
+      bodyAttrs: `data-track="${esc(t.id)}"`,
       main: trackMain(t),
       scripts: ["portfolio-page.js"],
       skip: "projects",

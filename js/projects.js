@@ -7,11 +7,9 @@
  * Every field marked (optional) can be left out; sections only render when
  * they have content.
  *
- * Detail levels on portfolio pages ("Summary / Detailed / Deep dive"):
- *   Summary   -> title, subtitle, summary, metrics, image
- *   Detailed  -> + sections, links
- *   Deep dive -> + signalChain, components, deepDive notes, gallery
- * A project's own page always shows everything.
+ * Project cards (home and portfolio pages) show only the picture, title and
+ * `summary`. Everything else (metrics, sections, deep dive, links) appears on
+ * the project's own page.
  */
 
 window.PROFILE = {

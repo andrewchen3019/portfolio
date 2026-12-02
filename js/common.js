@@ -95,13 +95,9 @@
   const deepAvailable = (p) => has(p.signalChain) || has(p.components) || has(p.deepDive) || has(p.gallery);
   const deepHTML = (p) => chainHTML(p) + componentsHTML(p) + notesHTML(p) + galleryHTML(p);
 
-  /* Generated cover for projects without an image. */
+  /* Generated cover for projects without an image: a patterned panel with the org name. */
   const coverHTML = (p) => `
-    <div class="cover" aria-hidden="true">
-      <span class="cover-org">${esc(p.org)}</span>
-      <span class="cover-title">${esc(p.title)}</span>
-      <span class="cover-stack">${p.subtitle.map((s) => `<span>${esc(s)}</span>`).join("")}</span>
-    </div>`;
+    <div class="cover cover-plain" aria-hidden="true"><span class="cover-org">${esc(p.org)}</span></div>`;
 
   /* Static image/cover for cards (the card itself is the link). */
   const thumbHTML = (p) => {
@@ -128,42 +124,20 @@
       ${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}</p>`;
 
   /*
-   * Full project card for portfolio pages. The whole card links to the
-   * project page (via the title link's stretched ::after); resource links
-   * inside stay clickable on their own.
+   * Project card: picture, title and description. The whole card links to
+   * the project page (via the title link's stretched ::after); the full
+   * details live on that page.
    */
-  const cardHTML = (p, idx, from) => {
-    const href = projectUrl(p.id, from);
-    return `
-    <article class="project card-link" id="${esc(p.id)}" data-cats="${esc(p.categories.join(" "))}">
-      <div class="project-media">${thumbHTML(p)}</div>
-      <div class="project-body">
-        <p class="eyebrow">${String(idx + 1).padStart(2, "0")} / ${esc(p.org)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
-        <h3><a class="title-link" href="${esc(href)}">${esc(p.title)}</a></h3>
-        ${subtitleHTML(p)}
-        <p class="summary">${esc(p.summary)}</p>
-        ${metricsHTML(p)}
-        <div class="lvl-detailed">${sectionsHTML(p)}${linksHTML(p)}</div>
-        ${deepAvailable(p) ? `<div class="lvl-deep deep">${deepHTML(p)}</div>` : ""}
-        <p class="card-cta" aria-hidden="true">Open project page →</p>
-      </div>
-    </article>`;
-  };
-
-  /* Compact tile for grids on the home page. */
-  const tileHTML = (p) => {
-    const ts = tracksFor(p.id);
-    return `
-    <article class="tile card-link" data-tracks="${esc(ts.map((t) => t.id).join(" "))}">
+  const cardHTML = (p, from) => `
+    <article class="tile card-link" id="${esc(p.id)}"
+      data-cats="${esc(p.categories.join(" "))}" data-tracks="${esc(tracksFor(p.id).map((t) => t.id).join(" "))}">
       <div class="tile-media">${thumbHTML(p)}</div>
       <div class="tile-body">
         <p class="eyebrow">${esc(p.org)}${p.year ? ` · ${esc(p.year)}` : ""}</p>
-        <h3><a class="title-link" href="${esc(projectUrl(p.id))}">${esc(p.title)}</a></h3>
+        <h3><a class="title-link" href="${esc(projectUrl(p.id, from))}">${esc(p.title)}</a></h3>
         <p class="tile-summary">${esc(p.summary)}</p>
-        <ul class="tile-tracks">${ts.map((t) => `<li>${esc(t.short)}</li>`).join("")}</ul>
       </div>
     </article>`;
-  };
 
   const skillsHTML = (groups) =>
     groups
@@ -236,6 +210,6 @@
     getProject, getTrack, trackProjects, tracksFor,
     metricsHTML, sectionsHTML, linksHTML, deepHTML, deepAvailable,
     thumbHTML, zoomImageHTML, coverHTML, videoHTML, subtitleHTML,
-    cardHTML, tileHTML, skillsHTML, initChips,
+    cardHTML, skillsHTML, initChips,
   };
 })();

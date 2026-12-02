@@ -11,8 +11,8 @@ A static portfolio site: plain HTML, CSS and JavaScript, with no framework and n
   - `ai.html` — AI & machine learning
   - `research.html` — Research
 
-  Each has its own intro, projects, skills and a Summary / Detailed / Deep dive switch (`?detail=summary|detailed|deep`).
-- **`projects/<id>.html`** — one page per project. Every project card on the site links here, and the whole card is clickable. Opening a project from a portfolio adds `?from=<portfolio>`, so the back link, "More in …" list and previous/next stay inside that portfolio.
+  Each has its own intro, a grid of project cards (filterable by category) and skills.
+- **`projects/<id>.html`** — one page per project, with all its details. Project cards everywhere show just a picture, title and short description, and the whole card links here. Opening a project from a portfolio adds `?from=<portfolio>`, so the back link, "More in …" list and previous/next stay inside that portfolio.
 
 ## Run locally
 
@@ -38,18 +38,19 @@ A project can appear in several portfolios: just list its `id` in each track's `
 
 Project fields (all optional except `id`, `org`, `title`, `subtitle`, `summary`, `categories`):
 
-| Field | Shown at | Purpose |
+| Field | Shown on | Purpose |
 |---|---|---|
-| `image`, `imageAlt`, `imageFit` | Always | Card/page image. Without one, a generated cover is used. `imageFit: "contain"` suits diagrams and charts. |
-| `year`, `status` | Always | Shown next to the title |
-| `metrics` | Summary | Key numbers `{ value, label }` |
-| `sections` | Detailed | Labeled paragraphs `{ label, text }` |
-| `links` | Detailed | `{ label, url }` |
-| `signalChain` (+ `signalChainLabel`) | Deep dive | Pipeline/flow stages `{ stage, detail }` |
-| `components` | Deep dive | Parts/tech table `{ part, role }` |
-| `deepDive` | Deep dive | Longer notes `{ heading, text }`: design decisions, challenges, results, lessons |
-| `gallery` | Deep dive | Extra images `{ src, alt, caption }` |
-| `video` | Project page | Embed URL (YouTube `/embed/...`) |
+| `summary` | Card + page | The short description on the card |
+| `image`, `imageAlt`, `imageFit` | Card + page | Picture. Without one, cards get a patterned cover with the organization name. `imageFit: "contain"` suits diagrams and charts. |
+| `year`, `status` | Card (year) + page | Shown next to the title |
+| `metrics` | Page | Key numbers `{ value, label }` |
+| `sections` | Page | Labeled paragraphs `{ label, text }` |
+| `links` | Page | `{ label, url }` |
+| `signalChain` (+ `signalChainLabel`) | Page | Pipeline/flow stages `{ stage, detail }` |
+| `components` | Page | Parts/tech table `{ part, role }` |
+| `deepDive` | Page | Longer notes `{ heading, text }`: design decisions, challenges, results, lessons |
+| `gallery` | Page | Extra images `{ src, alt, caption }` |
+| `video` | Page | Embed URL (YouTube `/embed/...`) |
 
 ### Regenerating pages
 

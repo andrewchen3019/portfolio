@@ -44,7 +44,7 @@
   }).join("");
 
   /* ---------- All projects ---------- */
-  $("#tileGrid").innerHTML = window.PROJECTS.map(F.tileHTML).join("");
+  $("#tileGrid").innerHTML = window.PROJECTS.map((p) => F.cardHTML(p)).join("");
   F.initChips(
     $("#trackFilters"),
     window.TRACKS.map((t) => [t.id, t.short]),
