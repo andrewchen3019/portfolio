@@ -8,108 +8,290 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2f64fbed">
+  <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112a40'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%2337c2b4' text-anchor='middle'%3EAC%3C/text%3E%3C/svg%3E">
 </head>
-<body data-root="">
-  <a class="skip" href="#portfolios">Skip to portfolios</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html">Andrew S. Chen</a>
       <nav class="nav" aria-label="Sections">
-        <a href="#portfolios">Portfolios</a>
-        <a href="#all-projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="index.html#portfolios">Portfolios</a>
+        <a href="index.html#all-projects">Projects</a>
+        <a href="index.html#about">About</a>
       </nav>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
-      </button>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">Engineering portfolio</p>
-          <h1 id="heroName"></h1>
-          <p class="hero-meta" id="heroMeta"></p>
-          <p class="hero-tagline" id="heroTagline"></p>
-          <div class="hero-links" id="heroLinks"></div>
+          <h1>Andrew S. Chen</h1>
+          <p class="hero-meta">Duke University · ECE + Computer Science · 2029</p>
+          <p class="hero-tagline">Electrical &amp; computer engineering and computer science student building embedded hardware, edge AI and full-stack software.</p>
+          <div class="hero-links">
+            <a class="btn" href="mailto:andrew.chen@duke.edu">andrew.chen@duke.edu</a>
+            <a class="btn" href="https://github.com/andrewchen3019">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/andrew-chen-97978a380">LinkedIn</a>
+          </div>
         </div>
-        <figure class="hero-figure"><img id="heroImage" src="" alt=""></figure>
+        <figure class="hero-figure"><img src="assets/img/sampling-board-3d.jpg" alt="3D render of the Duke AERO Sampling Board v1.0, a custom PCB designed in KiCad" loading="lazy"></figure>
       </div>
     </section>
 
     <section id="portfolios">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Portfolios</h2>
-          <p class="muted">Pick the area you’re hiring or curious about. Each one has its own page.</p>
+        <h2>Portfolios</h2>
+        <div class="tile-grid">
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/sampling-board-3d.jpg" alt="" loading="lazy">
         </div>
-        <div class="track-grid" id="trackGrid"></div>
+        <div class="tile-body">
+          <p class="eyebrow">7 projects</p>
+          <h3><a class="title-link" href="portfolios/embedded.html">Embedded systems</a></h3>
+          <p>Sensor acquisition PCBs, real-time firmware and edge hardware, from rocket engine test stands to long-range vehicle telemetry.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/dev-telemetry-team.jpg" alt="" loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">6 projects</p>
+          <h3><a class="title-link" href="portfolios/software.html">Software engineering</a></h3>
+          <p>Full-stack web apps, real-time services and simulation software: streaming dashboards, multiplayer networking, REST APIs and behavior systems.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb contain">
+          <img src="assets/img/vlm-accuracy-latency.jpg" alt="" loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">4 projects</p>
+          <h3><a class="title-link" href="portfolios/ai.html">AI &amp; machine learning</a></h3>
+          <p>Running vision and language models on constrained hardware, and measuring how well LLMs answer and grade questions.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb contain">
+          <img src="assets/img/gpu-profiler-architecture.jpg" alt="" loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">4 projects</p>
+          <h3><a class="title-link" href="portfolios/research.html">Research</a></h3>
+          <p>Systems, edge AI and LLM research at Duke, National Tsing Hua University, UC Santa Cruz and the University of Iowa.</p>
+        </div>
+      </article>
+        </div>
       </div>
     </section>
 
     <section id="all-projects" class="band">
       <div class="wrap">
-        <div class="section-head">
-          <h2>All projects</h2>
-          <p class="muted">Every project has its own page. Click any card.</p>
+        <h2>All projects</h2>
+        <div class="tile-grid">
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/sampling-board-layout.jpg" alt="KiCad layout view of the Sampling Board v1.0, showing copper traces, mounting holes and header pins." loading="lazy">
         </div>
-        <div class="controls controls-static">
-          <div class="control">
-            <span class="control-label" id="trackFilterLabel">Portfolio</span>
-            <div class="chips" role="group" aria-labelledby="trackFilterLabel" id="trackFilters"></div>
-          </div>
+        <div class="tile-body">
+          <p class="eyebrow">Duke AERO · 2026</p>
+          <h3><a class="title-link" href="projects/sampling-board.html">Prometheus sensor acquisition PCB</a></h3>
+          <p>A custom KiCad PCB for Project Prometheus, built around an STM32F411, that reads five 0–1500 psi pressure transducers and a Type-K thermocouple.</p>
         </div>
-        <div class="tile-grid" id="tileGrid"></div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/eno-ecu-board.jpg" alt="KiCad layout of the Duke AERO ENO ECU v2.0 Sampling Board, with labeled load cell, pressure sensor and thermocouple connectors." loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">Duke AERO · 2026</p>
+          <h3><a class="title-link" href="projects/eno-force.html">Four-channel force measurement</a></h3>
+          <p>A four-channel load cell acquisition subsystem on the ENO engine control PCB, giving high-resolution force measurements on a 2,500 N rocket engine test platform.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb contain">
+          <img src="assets/img/prometheus-architecture.jpg" alt="Architecture diagram of the Prometheus avionics: a Ground Management System and a Vehicle Management System, each built around a TITAN flight computer, linked to an operator laptop." loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">Duke AERO · 2026</p>
+          <h3><a class="title-link" href="projects/prometheus-system.html">Liquid propulsion instrumentation</a></h3>
+          <p>Sensor acquisition electronics and embedded C firmware that measure propulsion pressures and temperatures and report them to the vehicle controller.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/dev-telemetry-team.jpg" alt="Duke Electric Vehicles team members." loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">Duke Electric Vehicles · 2025</p>
+          <h3><a class="title-link" href="projects/dev-telemetry.html">Long-range vehicle telemetry</a></h3>
+          <p>ESP32 firmware that streams vehicle speed and efficiency over 913 MHz LoRa for up to 2 miles, plus a remote propulsion-control circuit and a React dashboard. Used live at the 2026 Shell Eco-marathon.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb contain">
+          <img src="assets/img/vlm-accuracy-latency.jpg" alt="Scatter plot of accuracy versus average latency per image for quantization levels Q3, Q4, Q5, Q6 and Q8. Marker size shows free RAM." loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">NTHU Research · 2026</p>
+          <h3><a class="title-link" href="projects/nthu-inference.html">Edge VLM inference optimization</a></h3>
+          <p>Optimized Qwen3-VL-4B for low-latency inference on an 8 GB NVIDIA Jetson Orin Nano, and built a reproducible pipeline benchmarking five quantization levels.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb">
+          <img src="assets/img/lockcube-thumb.jpg" alt="LockCube prototype: a purple enclosure holding a phone, with a camera mounted above it." loading="lazy">
+          <span class="play" aria-hidden="true">▶</span>
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">LockCube @ HackDuke · 2026</p>
+          <h3><a class="title-link" href="projects/lockcube.html">Real-time doomscrolling detection</a></h3>
+          <p>A real-time computer-vision pipeline on a Raspberry Pi 5 that runs three YOLO models (phones, faces, hands) and uses bounding-box proximity to detect phone doomscrolling from live video.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="thumb contain">
+          <img src="assets/img/gpu-profiler-architecture.jpg" alt="Profiler architecture: a per-job environment where Interface Capture sits between the job and pluggable profile features, with interface emulation and a pre-profiling manager." loading="lazy">
+        </div>
+        <div class="tile-body">
+          <p class="eyebrow">Duke Systems Group · 2026 – Present</p>
+          <h3><a class="title-link" href="projects/gpu-profiling.html">GPU resource profiling</a></h3>
+          <p>Co-developing a C-based GPU memory profiler that measures peak allocations and estimates working-set size, as part of research on improving GPU utilization on the Duke Compute Cluster.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="cover" aria-hidden="true"><span>NeuralNest @ YHack</span></div>
+        <div class="tile-body">
+          <p class="eyebrow">NeuralNest @ YHack · 2026</p>
+          <h3><a class="title-link" href="projects/neuralnest.html">Real-time child-safety monitoring</a></h3>
+          <p>A real-time AI platform that streams live video and sensor telemetry, uses a vision-language model to spot hazards, and pushes alerts to a caregiver dashboard.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="cover" aria-hidden="true"><span>Personal project</span></div>
+        <div class="tile-body">
+          <p class="eyebrow">Personal project · 2025</p>
+          <h3><a class="title-link" href="projects/multiplayer-platformer.html">Real-time multiplayer platformer</a></h3>
+          <p>A browser multiplayer platformer with a custom HTML5 Canvas game engine, synchronizing movement, combat, collectibles and the shared world across connected players.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="cover" aria-hidden="true"><span>Personal project</span></div>
+        <div class="tile-body">
+          <p class="eyebrow">Personal project · 2020 – 2021</p>
+          <h3><a class="title-link" href="projects/scheduling-app.html">Full-stack scheduling app</a></h3>
+          <p>A student scheduling app with dated events, completion tracking, reminders and weekly schedules, backed by a REST API and MongoDB, with browser push notifications.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="cover" aria-hidden="true"><span>UC Santa Cruz SIP</span></div>
+        <div class="tile-body">
+          <p class="eyebrow">UC Santa Cruz SIP · 2024</p>
+          <h3><a class="title-link" href="projects/ucsc-llm-qa.html">LLM question answering &amp; grading</a></h3>
+          <p>Showed that LLMs can grade question-answering systems in close agreement with human metrics, and built a multi-agent framework where agents improve each other’s answers.</p>
+        </div>
+      </article>
+      <article class="tile card-link">
+        <div class="cover" aria-hidden="true"><span>Driving Safety Research Institute</span></div>
+        <div class="tile-body">
+          <p class="eyebrow">Driving Safety Research Institute · 2024</p>
+          <h3><a class="title-link" href="projects/dsri-pedestrians.html">Pedestrian agents for driving simulation</a></h3>
+          <p>3D pedestrian agents in Unreal Engine, driven by a finite-state machine, for the University of Iowa’s transportation-safety driving simulations.</p>
+        </div>
+      </article>
+        </div>
       </div>
     </section>
 
     <section id="about">
-      <div class="wrap">
-        <div class="section-head"><h2>About</h2></div>
-        <div class="about-grid">
-          <div>
-            <h3 class="sub-head">Research & experience</h3>
-            <ol class="timeline" id="experience"></ol>
-          </div>
-          <div>
-            <h3 class="sub-head">Education</h3>
-            <div class="aside-card" id="education"></div>
-            <h3 class="sub-head">Awards & honors</h3>
-            <ul class="plain-list" id="awards"></ul>
-            <h3 class="sub-head">Activities</h3>
-            <ul class="plain-list" id="activities"></ul>
-          </div>
+      <div class="wrap about-grid">
+        <div>
+          <h2>Research &amp; experience</h2>
+          <ol class="timeline">
+        <li>
+          <p class="tl-dates">Sep. 2026 – Present · Durham, NC</p>
+          <h4>Duke Systems Group</h4>
+          <p class="muted">Undergraduate Research Assistant – Prof. Matthew Lentz</p>
+          <p>Research on improving GPU utilization for workloads on the Duke Compute Cluster.</p>
+          <a href="projects/gpu-profiling.html">GPU resource profiling →</a>
+        </li>
+        <li>
+          <p class="tl-dates">2026 · Hsinchu, Taiwan</p>
+          <h4>National Tsing Hua University, Electrical Engineering</h4>
+          <p class="muted">Summer Researcher – Prof. Chih-Tsun Huang and Prof. Jing-Jia Liou</p>
+          <p>Optimized Qwen3-VL-4B inference for low-latency edge deployment on an NVIDIA Jetson Orin Nano.</p>
+          <a href="projects/nthu-inference.html">Edge VLM inference optimization →</a>
+        </li>
+        <li>
+          <p class="tl-dates">2024 · Santa Cruz, CA</p>
+          <h4>Science Internship Program, UC Santa Cruz</h4>
+          <p class="muted">Research Intern – Question Answering with Large Language Models</p>
+          <p>Validated LLM-based automatic grading and built a multi-agent question-answering framework.</p>
+          <a href="projects/ucsc-llm-qa.html">LLM question answering &amp; grading →</a>
+        </li>
+        <li>
+          <p class="tl-dates">2024 · Iowa City, IA</p>
+          <h4>Driving Safety Research Institute, University of Iowa</h4>
+          <p class="muted">Computer Science Intern</p>
+          <p>Developed 3D pedestrian agents in Unreal Engine for transportation-safety driving simulations.</p>
+          <a href="projects/dsri-pedestrians.html">Pedestrian agents for driving simulation →</a>
+        </li>
+          </ol>
+        </div>
+        <div>
+          <h2>Education</h2>
+          <p><strong>Duke University</strong>, Durham, NC<br>Electrical and Computer Engineering &amp; Computer Science<br><span class="muted">Aug. 2025 – May 2029</span></p>
+          <p>Selected coursework: Data Structures and Algorithms, Computer Architecture, Signals and Systems, Operating Systems, Differential Equations, Statistics.</p>
+          <h2>Awards &amp; honors</h2>
+          <ul class="plain-list">
+          <li>National Merit $2,500 Scholarship Winner <span class="muted">2025</span></li>
+          <li>Iowa Governor’s Scholar <span class="muted">2025</span></li>
+          </ul>
+          <h2>Activities</h2>
+          <ul class="plain-list">
+          <li>Duke AERO – Liquid Propulsion <span class="muted">2025 – Present</span></li>
+          <li>Duke Hyperloop <span class="muted">2026 – Present</span></li>
+          <li>Duke Taiwanese American Students Association (TASA) <span class="muted">2025 – Present</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="skills">
+    <section id="skills" class="band">
       <div class="wrap">
-        <div class="section-head"><h2>Technical skills</h2></div>
-        <div class="skill-grid" id="skillGrid"></div>
+        <h2>Technical skills</h2>
+        <p><strong>Languages:</strong> Python, C, C++, Java, JavaScript</p>
+        <p><strong>ML / AI:</strong> PyTorch, YOLO, Qwen3-VL, Moondream V2, ONNX, OpenCV, GGUF, llama.cpp, llama-server</p>
+        <p><strong>Software / Web:</strong> React, Next.js, Node.js, Express, FastAPI, Flask, Socket.IO, WebSockets, MongoDB, Mongoose, PocketBase, HTML/CSS</p>
+        <p><strong>Systems / Embedded:</strong> CUDA, Jetson Orin Nano, Raspberry Pi, ESP32, STM32, CAN bus, LoRa, Docker, KiCad</p>
+        <p><strong>Tools:</strong> Git, Linux, Unreal Engine</p>
       </div>
     </section>
 
-    <section id="contact" class="contact">
+    <section id="contact">
       <div class="wrap">
         <h2>Get in touch</h2>
-        <p class="muted" id="contactTagline"></p>
-        <div class="hero-links" id="contactLinks"></div>
+        <p class="muted">Electrical &amp; computer engineering and computer science student building embedded hardware, edge AI and full-stack software.</p>
+        <div class="hero-links">
+          <a class="btn" href="mailto:andrew.chen@duke.edu">andrew.chen@duke.edu</a>
+            <a class="btn" href="https://github.com/andrewchen3019">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/andrew-chen-97978a380">LinkedIn</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap"><span id="footerName"></span> · Engineering portfolio</div>
+    <div class="wrap">
+      <p>Andrew S. Chen · <a href="mailto:andrew.chen@duke.edu">andrew.chen@duke.edu</a> · <a href="https://github.com/andrewchen3019">GitHub</a> · <a href="https://www.linkedin.com/in/andrew-chen-97978a380">LinkedIn</a></p>
+    </div>
   </footer>
-
-  <script src="js/projects.js?v=78939564"></script>
-  <script src="js/common.js?v=2a516e00"></script>
-  <script src="js/home.js?v=748f3b12"></script>
 </body>
 </html>
