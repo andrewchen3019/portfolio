@@ -453,15 +453,6 @@ a.pill:hover { border-color: var(--accent); color: var(--accent-strong); }
 .hero a.pill:hover { border-color: var(--hero-accent); color: var(--hero-text); }
 .hero .pill[aria-current="page"] { background: var(--hero-accent); border-color: var(--hero-accent); color: #072a27; }
 .hero-figure img.contain { background: #fff; object-fit: contain; padding: 16px; aspect-ratio: 4 / 3; }
-.hero-list {
-  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); box-shadow: none; padding: 22px 24px;
-}
-.hero-list ol { list-style: none; margin: 0; padding: 0; counter-reset: hl; }
-.hero-list li { counter-increment: hl; border-top: 1px solid rgba(255,255,255,.08); }
-.hero-list a { display: grid; grid-template-columns: 2.2em 1fr; padding: 11px 0; text-decoration: none; color: var(--hero-text); }
-.hero-list a::before { content: counter(hl, decimal-leading-zero); font-family: var(--mono); font-size: .8rem; color: var(--hero-accent); grid-row: span 2; padding-top: 2px; }
-.hero-list a span { color: var(--hero-muted); font-size: .85rem; }
-.hero-list a:hover strong { color: var(--hero-accent); }
 .other-tracks { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); margin: 16px 0 40px; }
 .other-track {
   display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; text-decoration: none; color: var(--text);

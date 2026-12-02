@@ -22,16 +22,15 @@
       : `<a class="pill" href="${esc(trackUrl(o.id))}">${esc(o.short)}</a>`
   ).join("");
 
+  // Header picture, like the home page. Falls back to the first project picture.
+  const pic = t.heroImage
+    ? { src: t.heroImage, alt: t.heroImageAlt || "", fit: t.heroImageFit }
+    : (({ image, imageAlt, imageFit }) => ({ src: image, alt: imageAlt, fit: imageFit }))(projects.find((p) => p.image) || {});
   const fig = $("#trackFigure");
-  if (t.heroImage) {
-    fig.innerHTML = `<img class="${t.heroImageFit === "contain" ? "contain" : ""}" src="${esc(url(t.heroImage))}" alt="${esc(t.heroImageAlt || "")}">`;
+  if (pic.src) {
+    fig.innerHTML = `<img class="${pic.fit === "contain" ? "contain" : ""}" src="${esc(url(pic.src))}" alt="${esc(pic.alt)}">`;
   } else {
-    // No hero image: show the portfolio's highlights instead.
-    fig.classList.add("hero-list");
-    fig.innerHTML = `<p class="eyebrow">In this portfolio</p><ol>${projects
-      .map((p) => `<li><a href="${esc(F.projectUrl(p.id, t.id))}"><strong>${esc(p.title)}</strong>
-        <span>${esc(p.subtitle.slice(0, 3).join(" · "))}</span></a></li>`)
-      .join("")}</ol>`;
+    fig.remove();
   }
 
   /* ---------- Projects ---------- */

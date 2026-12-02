@@ -120,6 +120,8 @@ window.CATEGORIES = {
 /*
  * Portfolios. Each gets its own page at portfolios/<id>.html, listing
  * `projects` in that order. A project can appear in several portfolios.
+ * `heroImage` is the header picture; without one, the first project
+ * picture in the portfolio is used.
  */
 window.TRACKS = [
   {
@@ -146,6 +148,8 @@ window.TRACKS = [
     intro:
       "Full-stack web apps, real-time services and simulation software: streaming dashboards, multiplayer networking, REST APIs and behavior systems.",
     focus: "Interested in real-time systems, clean APIs and software that talks to the physical world.",
+    heroImage: "assets/img/dev-telemetry-team.jpg",
+    heroImageAlt: "Duke Electric Vehicles team members with the live telemetry dashboard project",
     projects: ["neuralnest", "lockcube", "dev-telemetry", "multiplayer-platformer", "scheduling-app", "dsri-pedestrians"],
     skills: [
       { group: "Languages", items: ["Python", "JavaScript", "Java", "C", "C++"] },

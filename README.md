@@ -54,13 +54,13 @@ Project fields (all optional except `id`, `org`, `title`, `subtitle`, `summary`,
 
 ### Regenerating pages
 
-Text edits show up immediately. After you **add, remove or rename a project or portfolio**, or change a title/summary/intro (used in each page's `<title>` and link preview), run:
+After you **add, remove or rename a project or portfolio**, or change a title/summary/intro (used in each page's `<title>` and link preview), run:
 
 ```bash
 node tools/build-pages.js
 ```
 
-It also checks that every portfolio only lists projects that exist.
+It also checks that every portfolio only lists projects that exist, and stamps every script/stylesheet link (including in `index.html`) with `?v=<hash>`. That way browsers and GitHub Pages load the new version right after a deploy instead of a cached old one. **Re-run it after editing any `.js` or `.css` file**, before you commit.
 
 ## Files
 

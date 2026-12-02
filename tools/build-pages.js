@@ -19,6 +19,12 @@ const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "js/projects.js"), "utf8"), ctx);
 const { PROFILE: P, PROJECTS, TRACKS } = ctx.window;
 
+// Cache-busting: each script/stylesheet link gets ?v=<hash of the file>, so
+// browsers and GitHub Pages' cache pick up changes as soon as they're deployed.
+const crypto = require("crypto");
+const v = (rel) =>
+  `${rel}?v=${crypto.createHash("sha1").update(fs.readFileSync(path.join(root, rel))).digest("hex").slice(0, 8)}`;
+
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -49,7 +55,7 @@ const page = ({ title, description, image, bodyAttrs, main, scripts, skip }) => 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../${v("styles.css")}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23112a40'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%2337c2b4' text-anchor='middle'%3EAC%3C/text%3E%3C/svg%3E">
 </head>
 <body data-root="../" ${bodyAttrs}>
@@ -79,9 +85,7 @@ ${main}
     <p class="lightbox-caption"></p>
   </dialog>
 
-  <script src="../js/projects.js"></script>
-  <script src="../js/common.js"></script>
-${scripts.map((s) => `  <script src="../js/${s}"></script>`).join("\n")}
+${["projects.js", "common.js", ...scripts].map((s) => `  <script src="../${v("js/" + s)}"></script>`).join("\n")}
 </body>
 </html>
 `;
@@ -163,6 +167,17 @@ function writeDir(dir, entries) {
     fs.writeFileSync(path.join(out, `${id}.html`), html);
     console.log(`wrote    ${dir}/${id}.html`);
   }
+}
+
+// index.html is hand-written; just refresh its asset versions.
+{
+  const indexPath = path.join(root, "index.html");
+  const html = fs.readFileSync(indexPath, "utf8").replace(
+    /(href|src)="((?:styles\.css|js\/[\w-]+\.js))(?:\?v=\w+)?"/g,
+    (_, attr, rel) => `${attr}="${v(rel)}"`
+  );
+  fs.writeFileSync(indexPath, html);
+  console.log("updated  index.html asset versions");
 }
 
 writeDir(
